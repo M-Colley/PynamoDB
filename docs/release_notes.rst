@@ -6,6 +6,10 @@ Release Notes
 v6.1.1
 ------
 
+Features:
+
+* Add a ``return_values`` argument to :py:meth:`Model.delete <pynamodb.models.Model.delete>`
+
 Fixes:
 
 * Allow :py:class:`~enum.Enum` instances as attribute defaults (:pr:`1302`)

@@ -3461,6 +3461,12 @@ def test_delete(add_version_condition: bool) -> None:
         args = req.call_args[0][1]
         assert args == expected
 
+    with patch(PATCH_METHOD) as req:
+        req.return_value = {'Attributes': {'user_name': {'S': 'foo'}}}
+        data = item.delete(add_version_condition=add_version_condition, return_values='ALL_OLD')
+        assert req.call_args[0][1]['ReturnValues'] == 'ALL_OLD'
+        assert data == {'Attributes': {'user_name': {'S': 'foo'}}}
+
 def test_delete_with_wait(mocker):
     """Test that the wait argument works as expected on the delete."""
     mock_exists = mocker.patch.object(target=Model, attribute="exists", autospec=True)
